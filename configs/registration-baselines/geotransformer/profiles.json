@@ -1,0 +1,84 @@
+{
+  "input": "final_accumulated_clouds",
+  "comparison_profiles": {
+    "KITTI": {
+      "network_config": "kitti.json",
+      "input_coordinate_scale_factor": 1.0,
+      "external_refinement": null
+    },
+    "KITTI + GICP": {
+      "network_config": "kitti.json",
+      "input_coordinate_scale_factor": 1.0,
+      "external_refinement": {
+        "method": "Open3D generalized ICP",
+        "initial_pose": "KITTI estimated pose",
+        "correspondence_distances_m": [
+          1.2,
+          0.6,
+          0.3
+        ],
+        "iterations_per_stage": 30,
+        "normal_max_neighbors": 30,
+        "normal_radius_m": 0.9,
+        "open3d": "0.19.0"
+      }
+    },
+    "3DMatch": {
+      "network_config": "3dmatch.json",
+      "input_voxel_size_m": 0.45,
+      "input_coordinate_scale_factor": 0.05555555555555556,
+      "translate_output_to_metres": "divide estimated translation by input_coordinate_scale_factor",
+      "external_refinement": null
+    },
+    "3DMatch + GICP": {
+      "network_config": "3dmatch.json",
+      "input_voxel_size_m": 0.45,
+      "input_coordinate_scale_factor": 0.05555555555555556,
+      "translate_output_to_metres": "divide estimated translation by input_coordinate_scale_factor",
+      "external_refinement": {
+        "method": "Open3D generalized ICP",
+        "initial_pose": "3DMatch estimated pose in metres",
+        "correspondence_distances_m": [
+          1.2,
+          0.6,
+          0.3
+        ],
+        "iterations_per_stage": 30,
+        "normal_max_neighbors": 30,
+        "normal_radius_m": 0.9,
+        "open3d": "0.19.0"
+      }
+    }
+  },
+  "additional_trial_profiles": {
+    "kitti_tight": {
+      "base_profile": "KITTI",
+      "network_overrides": {
+        "fine_matching": {
+          "acceptance_radius": 0.35,
+          "num_refinement_steps": 8
+        }
+      }
+    },
+    "kitti_more_matches": {
+      "base_profile": "KITTI",
+      "network_overrides": {
+        "coarse_matching": {
+          "num_correspondences": 512
+        },
+        "fine_matching": {
+          "topk": 3,
+          "acceptance_radius": 0.45,
+          "num_refinement_steps": 8
+        }
+      }
+    },
+    "3dmatch_scaled": {
+      "network_config": "3dmatch.json",
+      "input_voxel_size_m": 0.3,
+      "input_coordinate_scale_factor": 0.08333333333333334,
+      "translate_output_to_metres": "divide estimated translation by input_coordinate_scale_factor",
+      "external_refinement": null
+    }
+  }
+}

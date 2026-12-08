@@ -1,0 +1,27 @@
+{
+  "feature_voxel_scale_m": 0.3,
+  "normal_radius_m": 0.9,
+  "normal_max_nn": 30,
+  "feature_radius_m": 2.4,
+  "feature_max_nn": 100,
+  "ransac_seeds": [
+    7351,
+    7352,
+    7353
+  ],
+  "ransac_iterations": 100000,
+  "ransac_confidence": 0.999,
+  "ransac_distance_m": 0.45,
+  "teaser_noise_bound_m": 0.4,
+  "teaser_estimate_scaling": false,
+  "teaser_max_clique_seconds": 30,
+  "teaser_rotation_iterations": 10000,
+  "teaser_rotation_cost_threshold": 1e-16,
+  "icp_distance_m": 0.18,
+  "icp_iterations": 50,
+  "normal_orientation": "consistent_tangent_plane",
+  "normal_orientation_knn": 30,
+  "max_correspondences": 5000,
+  "correspondence_sampling_seed": 7351,
+  "edge_length_ratio": 0.9
+}

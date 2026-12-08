@@ -1,0 +1,44 @@
+{
+  "input": "final_accumulated_clouds",
+  "solver": {
+    "upstream": "https://github.com/STORM-IRIT/OpenGR",
+    "commit": "abfe0f4d222bc5905e2c7eb6d53363c981cfef39",
+    "timeout_s": 120,
+    "upstream_random_seed": 5489
+  },
+  "refinement_for_all_profiles": {
+    "method": "Open3D generalized ICP",
+    "initial_pose": "Super4PCS coarse pose",
+    "open3d": "0.19.0",
+    "normal_radius_m": 0.9,
+    "normal_max_neighbors": 30,
+    "correspondence_distances_m": [
+      1.8,
+      0.9,
+      0.45
+    ],
+    "iterations_per_stage": 30
+  },
+  "comparison_profiles": {
+    "original": {
+      "overlap": 0.25,
+      "delta_m": 0.3,
+      "samples": 300,
+      "budget_s": 5
+    },
+    "overlap_055": {
+      "overlap": 0.55,
+      "delta_m": 0.45,
+      "samples": 1000,
+      "budget_s": 18
+    }
+  },
+  "additional_trial_profiles": {
+    "overlap_040": {
+      "overlap": 0.4,
+      "delta_m": 0.36,
+      "samples": 700,
+      "budget_s": 12
+    }
+  }
+}

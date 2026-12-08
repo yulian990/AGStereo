@@ -1,0 +1,68 @@
+{
+  "upstream_experiment": "geotransformer.3dmatch.stage4.gse.k3.max.oacl.stage2.sinkhorn",
+  "upstream_config_sha256": "749dd122e795a9cbe4f2a4bf1f668345552ad1f6620607c475eff1a7c6bf91f9",
+  "checkpoint": "geotransformer-3dmatch.pth.tar",
+  "checkpoint_sha256": "5c5ffe352baddd83a12a8077451650235bb68a401367d7061344cd9c4aa3595c",
+  "neighbor_limits": [
+    38,
+    36,
+    36,
+    38
+  ],
+  "network": {
+    "seed": 7351,
+    "backbone": {
+      "num_stages": 4,
+      "init_voxel_size": 0.025,
+      "kernel_size": 15,
+      "base_radius": 2.5,
+      "base_sigma": 2.0,
+      "init_radius": 0.0625,
+      "init_sigma": 0.05,
+      "group_norm": 32,
+      "input_dim": 1,
+      "init_dim": 64,
+      "output_dim": 256
+    },
+    "model": {
+      "ground_truth_matching_radius": 0.05,
+      "num_points_in_patch": 64,
+      "num_sinkhorn_iterations": 100
+    },
+    "coarse_matching": {
+      "num_targets": 128,
+      "overlap_threshold": 0.1,
+      "num_correspondences": 256,
+      "dual_normalization": true
+    },
+    "geotransformer": {
+      "input_dim": 1024,
+      "hidden_dim": 256,
+      "output_dim": 256,
+      "num_heads": 4,
+      "blocks": [
+        "self",
+        "cross",
+        "self",
+        "cross",
+        "self",
+        "cross"
+      ],
+      "sigma_d": 0.2,
+      "sigma_a": 15,
+      "angle_k": 3,
+      "reduction_a": "max"
+    },
+    "fine_matching": {
+      "topk": 3,
+      "acceptance_radius": 0.1,
+      "mutual": true,
+      "confidence_threshold": 0.05,
+      "use_dustbin": false,
+      "use_global_score": false,
+      "correspondence_threshold": 3,
+      "correspondence_limit": null,
+      "num_refinement_steps": 5
+    }
+  }
+}

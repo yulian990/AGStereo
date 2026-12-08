@@ -1,0 +1,32 @@
+std_tsdf_online:
+  ros__parameters:
+    downsample_voxel_m: 0.20
+    cluster_translation_threshold_m: 1.0
+    cluster_rotation_threshold_deg: 7.5
+    cluster_min_support: 1
+    verified_candidates_per_query: 1
+    refine_with_std_plane_icp: true
+
+    std.maximum_corner_num: 200
+    std.plane_merge_normal_threshold: 0.10
+    std.plane_detection_threshold: 0.01
+    std.plane_voxel_size_m: 2.0
+    std.voxel_init_num: 10
+    std.projection_resolution_m: 0.50
+    std.projection_distance_min_m: 0.0
+    std.projection_distance_max_m: 5.0
+    std.corner_threshold: 3.0
+
+    std.descriptor_neighbor_count: 20
+    std.descriptor_min_length_m: 1.0
+    std.descriptor_max_length_m: 30.0
+    # The only parameter changed from config/std_tsdf.yaml.
+    std.non_max_suppression_radius_m: 0.4
+    std.side_resolution_m: 0.20
+
+    std.candidate_count: 50
+    std.rough_distance_ratio: 0.03
+    std.vertex_difference_threshold: 0.70
+    std.geometric_verification_threshold: 0.20
+    std.normal_threshold: 0.20
+    std.plane_distance_threshold_m: 0.50

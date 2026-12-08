@@ -1,0 +1,12 @@
+{
+  "input": "offline_submap_clouds",
+  "refinement": "STD built-in plane ICP",
+  "external_refinement": null,
+  "comparison_profiles": {
+    "original": "original.yaml"
+  },
+  "additional_trial_profiles": {
+    "smaller_plane_cells": "smaller_plane_cells.yaml",
+    "more_consensus_candidates": "more_consensus_candidates.yaml"
+  }
+}

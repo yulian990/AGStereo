@@ -1,0 +1,47 @@
+{
+  "input": "final_accumulated_clouds",
+  "correspondence_matching": "mutual nearest neighbor in FPFH descriptor space",
+  "global": {
+    "method": "TEASER++",
+    "rotation_estimation_algorithm": "GNC_TLS",
+    "rotation_tim_graph": "CHAIN",
+    "inlier_selection_mode": "PMC_EXACT",
+    "estimate_scaling": false,
+    "cbar2": 1.0,
+    "rotation_gnc_factor": 1.4
+  },
+  "common_icp": {
+    "method": "Open3D point-to-plane ICP",
+    "initial_pose": "TEASER++ global estimate",
+    "max_correspondence_distance_setting": "icp_distance_m",
+    "max_iteration_setting": "icp_iterations"
+  },
+  "comparison_profiles": {
+    "original": {
+      "settings": "original.json",
+      "output_stage": "global"
+    },
+    "original + ICP": {
+      "settings": "original.json",
+      "output_stage": "common_icp"
+    },
+    "smaller_neighborhood + ICP": {
+      "settings": "smaller_neighborhood.json",
+      "output_stage": "common_icp"
+    }
+  },
+  "additional_trial_profiles": {
+    "smaller_neighborhood": {
+      "settings": "smaller_neighborhood.json",
+      "output_stage": "global"
+    },
+    "reverse_reference_normals": {
+      "settings": "reverse_reference_normals.json",
+      "output_stages": [
+        "global",
+        "common_icp"
+      ]
+    }
+  },
+  "settings_file_scope": "The files retain the shared FPFH worker settings. The RANSAC solver is inactive in these TEASER++ profiles."
+}

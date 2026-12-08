@@ -1,0 +1,42 @@
+{
+  "input": "final_accumulated_clouds",
+  "solver": {
+    "upstream": "https://github.com/ariarobotics/parte",
+    "commit": "2ca586303dec683a8db107ae7733835bc3d8812f",
+    "clipperp_commit": "a524943411bf6635219ab510864c81aa1b6a0c7a",
+    "timeout_s": 120
+  },
+  "parameter_constructor": "parte::Parameters(voxel_m) with upstream defaults at the specified commit",
+  "comparison_profiles": {
+    "original": {
+      "voxel_m": 0.3,
+      "external_refinement": null
+    },
+    "scale_040": {
+      "voxel_m": 0.4,
+      "external_refinement": null
+    },
+    "original_gicp": {
+      "voxel_m": 0.3,
+      "external_refinement": {
+        "method": "Open3D generalized ICP",
+        "initial_pose": "PARTE original estimated pose",
+        "correspondence_distances_m": [
+          1.2,
+          0.6,
+          0.3
+        ],
+        "iterations_per_stage": 30,
+        "normal_max_neighbors": 30,
+        "normal_radius_m": 0.9,
+        "open3d": "0.19.0"
+      }
+    }
+  },
+  "additional_trial_profiles": {
+    "scale_024": {
+      "voxel_m": 0.24,
+      "external_refinement": null
+    }
+  }
+}
